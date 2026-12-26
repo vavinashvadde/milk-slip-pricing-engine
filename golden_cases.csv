@@ -1,0 +1,37 @@
+case_id,date,milk_type,litres,fat,snf,cob,expected_status,expected_rate,expected_amount,why
+G01,2026-11-18,COW,5.0,4.1,8.6,PASS,ACCEPTED,35.60,178.00,plain cow slip: chart lookup x litres
+G02,2026-11-18,COW,6.5,3.0,7.6,PASS,ACCEPTED,31.39,204.04,amount ends in half a paisa: round HALF_UP (not HALF_EVEN)
+G03,2026-11-18,BUFFALO,6.0,6.0,9.0,PASS,ACCEPTED,46.95,281.70,whole-number row: chart file writes this row as '6'
+G04,2026-11-18,BUFFALO,4.2,8.0,8.0,PASS,ACCEPTED,51.35,215.67,whole-number row and column ('8' and '8')
+G05,2026-11-18,COW,7.0,4.29,8.47,PASS,ACCEPTED,35.95,251.65,two-decimal readings are truncated: 4.2 and 8.4
+G06,2026-11-18,COW,5.0,2.99,8.5,PASS,REJECTED_LOW_FAT,0.00,0.00,2.99 truncates to 2.9 - below the cow chart
+G07,2026-11-18,COW,3.0,3.0,7.5,PASS,ACCEPTED,31.20,93.60,lowest cow cell is still paid
+G08,2026-11-18,COW,4.0,5.3,8.6,PASS,CAPPED,37.79,151.16,FAT above chart: use the 5.0 row - status CAPPED
+G09,2026-11-18,BUFFALO,5.5,7.2,9.8,PASS,CAPPED,51.08,280.94,SNF above chart: use the 9.5 column - status CAPPED
+G10,2026-11-18,BUFFALO,6.0,4.9,9.0,PASS,REJECTED_LOW_FAT,0.00,0.00,buffalo FAT below 5.0
+G11,2026-11-18,COW,6.0,4.0,7.4,PASS,REJECTED_LOW_SNF,0.00,0.00,cow SNF below 7.5
+G12,2026-11-18,COW,6.0,4.0,8.5,FAIL,REJECTED_COB,0.00,0.00,clot-on-boiling failed: not paid
+G13,2026-11-18,COW,6.0,2.5,8.5,FAIL,REJECTED_COB,0.00,0.00,COB fail wins over low FAT (rule order)
+G14,2026-11-18,COW,0.4,4.0,8.5,PASS,REJECTED_QUANTITY,0.00,0.00,less than 0.5 litre
+G15,2026-11-18,COW,0.45,4.0,8.5,PASS,ACCEPTED,36.10,18.05,0.45 rounds HALF_UP to 0.5: accepted
+G16,2026-11-18,COW,0.44,4.0,8.5,PASS,REJECTED_QUANTITY,0.00,0.00,0.44 rounds to 0.4: rejected
+G17,2026-11-18,BUFFALO,8.35,6.6,9.1,PASS,ACCEPTED,48.51,407.48,8.35 must become 8.4 (new BigDecimal(8.35) gives 8.3)
+G18,2026-11-18,Buf,4.0,6.6,9.1,PASS,ACCEPTED,48.51,194.04,'Buf' means BUFFALO
+G19,2026-11-18,c,4.0,4.4,8.6,PASS,ACCEPTED,36.33,145.32,'c' means COW
+G20,2026-11-18,MIX,7.0,4.1,8.3,PASS,ACCEPTED,33.72,236.04,MIXED: cow chart minus 4% deduction
+G21,2026-11-18,GOAT,3.0,4.1,8.3,PASS,REJECTED_BAD_DATA,0.00,0.00,unknown milk type
+G22,2026-11-18,COW,3.0,,8.3,PASS,REJECTED_BAD_DATA,0.00,0.00,blank FAT
+G23,2026-11-18,COW,7.5L,4.1,8.3,PASS,REJECTED_BAD_DATA,0.00,0.00,litres is not a plain number
+G24,2026-03-01,COW,5.0,4.1,8.6,PASS,ACCEPTED,36.40,182.00,first day of lean season: +0.80 per litre
+G25,2026-06-30,BUFFALO,5.0,6.8,9.2,PASS,ACCEPTED,50.54,252.70,last day of lean season: +1.20 per litre
+G26,2026-07-01,BUFFALO,5.0,6.8,9.2,PASS,ACCEPTED,49.34,246.70,season over: no bonus
+G27,2026-02-28,COW,5.0,4.1,8.6,PASS,ACCEPTED,35.60,178.00,season not started: no bonus
+G28,2026-05-12,MIXED,9.0,4.6,8.8,PASS,ACCEPTED,36.44,327.96,MIXED in lean season: deduction and then the cow bonus
+G29,2026-11-18,COW,6.0,4.0,8.5,fail,REJECTED_COB,0.00,0.00,COB value is case-insensitive
+G30,2026-11-18,COW,6.0,4.0,8.5,,REJECTED_BAD_DATA,0.00,0.00,blank COB is bad data
+G31,2026-11-18,BUFFALO,3.3,9.0,9.5,PASS,ACCEPTED,56.71,187.14,top buffalo cell (first data row of a descending chart)
+G32,2026-11-18,COW,10.0,4.0,8.5,PASS,ACCEPTED,36.10,361.00,board-set cell 4.0 x 8.5
+G33,2026-11-18,MIXED,4.0,2.95,8.5,PASS,REJECTED_LOW_FAT,0.00,0.00,MIXED uses cow limits: 2.9 is too low
+G34,2026-04-07,B,7.7,9.4,9.3,PASS,CAPPED,57.54,443.06,FAT above chart in lean season: capped and then bonus
+G35,2026-11-18,COW,12.0,3.8,8.3,PASS,ACCEPTED,34.63,415.56,board-set cell 3.8 x 8.3
+G36,2026-11-18,COW,2.0,4.0,8.5,PASS ,ACCEPTED,36.10,72.20,trailing space around PASS is fine
